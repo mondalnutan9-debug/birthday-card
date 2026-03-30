@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 90%;
+        width: 350px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 16px;
+        color: #555;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 25px;
+        background: #ff6b81;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff4757;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">Hey... don't open this 🎁</h1>
+    <p id="text">Seriously. It's not for you 😶</p>
+    <button onclick="nextStep()">Open Anyway</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+let step = 0;
+
+function nextStep() {
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+
+    step++;
+
+    if(step === 1) {
+        title.innerText = "I warned you 😏";
+        text.innerText = "Now you HAVE to continue...";
+    }
+    else if(step === 2) {
+        title.innerText = "Okay okay 🎉";
+        text.innerText = "Ready for your birthday surprise?";
+    }
+    else if(step === 3) {
+        title.innerText = "🎂 HAPPY BIRTHDAY 🎂";
+        text.innerText = "You make life more fun just by being in it. Stay awesome always ❤️";
+        startConfetti();
+    }
+}
+
+/* Confetti Animation */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for(let i=0; i<150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 50,
+        color: "hsl(" + Math.random()*360 + ",100%,50%)",
+        tilt: Math.random() * 10 - 10
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+    });
+    updateConfetti();
+}
+
+function updateConfetti() {
+    confetti.forEach(c => {
+        c.y += Math.cos(c.d) + 1;
+        c.x += Math.sin(c.d);
+
+        if(c.y > canvas.height) {
+            c.y = 0;
+            c.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+function startConfetti() {
+    setInterval(drawConfetti, 20);
+}
+
+/* Responsive fix */
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
